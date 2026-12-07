@@ -2,14 +2,14 @@ import React, { useState, useMemo } from 'react';
 import { useProducts } from '../context/ProductContext';
 import { CATEGORIES, matchesCategory } from '../lib/categories';
 import { resolveImageUrl, handleImageError } from '../lib/imageHelper';
-import { WelcomeBannerModal, WelcomeEditorialCard, useWelcomeModal } from '../components/WelcomeBannerModal';
+import { WelcomeBannerModal, useWelcomeModal } from '../components/WelcomeBannerModal';
 
 export default function CatalogScreen({ onSelectProduct, onNavigateToAdmin, onNavigateToFavorites }) {
   const { products, toggleWishlist, isWishlisted, addToCart } = useProducts();
   const [selectedCategory, setSelectedCategory] = useState('todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('destaque'); // 'destaque', 'menor', 'maior'
-  const { isOpen: isWelcomeOpen, open: openWelcome, close: closeWelcome } = useWelcomeModal();
+  const { isOpen: isWelcomeOpen, close: closeWelcome } = useWelcomeModal();
 
   // Filtragem e ordenação dinâmica
   const filteredProducts = useMemo(() => {
@@ -72,9 +72,6 @@ export default function CatalogScreen({ onSelectProduct, onNavigateToAdmin, onNa
         </h1>
         <div className="w-10 h-[1.5px] bg-secondary/40 mt-1.5 rounded-full"></div>
       </section>
-
-      {/* Banner Editorial Integrado */}
-      <WelcomeEditorialCard onOpenStory={openWelcome} />
 
       {/* Barra de Busca Rápida */}
       <section className="w-full px-margin mt-3 mb-2">

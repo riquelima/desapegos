@@ -106,61 +106,6 @@ export function WelcomeBannerModal({ isOpen, onClose }) {
 }
 
 /**
- * Card Editorial permanente que fica no topo do catálogo
- */
-export function WelcomeEditorialCard({ onOpenStory }) {
-  return (
-    <section className="w-full px-margin my-3">
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-surface-container-lowest via-surface-container-low to-secondary/10 p-4 border border-secondary/25 shadow-sm flex flex-col gap-2.5">
-        <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary text-[10px] font-bold uppercase tracking-wider">
-            <span>✈️</span>
-            <span>Bazar Mudança Internacional</span>
-          </div>
-          {onOpenStory && (
-            <button
-              type="button"
-              onClick={onOpenStory}
-              className="text-secondary text-[11px] font-semibold hover:underline flex items-center gap-0.5"
-            >
-              <span>Ler história</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </button>
-          )}
-        </div>
-
-        <div>
-          <h3 
-            className="text-[22px] leading-tight text-on-surface font-normal"
-            style={{ fontFamily: 'Rochester, cursive' }}
-          >
-            Nova fase do outro lado do mundo! 🌏
-          </h3>
-          <p className="font-body-sm text-[12.5px] leading-relaxed text-on-surface-variant mt-1">
-            Me desfazendo com carinho dos meus móveis, eletros e techs. Tudo em perfeito estado de conservação, funcionando 100% e alguns itens ainda na garantia. <strong>Aproveite as oportunidades!</strong>
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 pt-1 border-t border-surface-container-high/80 text-[11px] text-on-surface-variant font-medium">
-          <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-secondary text-[14px]">check_circle</span>
-            Itens revisados
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-secondary text-[14px]">verified</span>
-            Com garantia
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-secondary text-[14px]">bolt</span>
-            Venda direta
-          </span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
  * Hook para gerenciar o estado do modal automático
  */
 export function useWelcomeModal() {
