@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useProducts } from '../context/ProductContext';
-import { CATEGORIES } from '../data/initialProducts';
+import { CATEGORIES, matchesCategory } from '../lib/categories';
 import { resolveImageUrl, handleImageError } from '../lib/imageHelper';
 import { WelcomeBannerModal, WelcomeEditorialCard, useWelcomeModal } from '../components/WelcomeBannerModal';
 
@@ -17,15 +17,8 @@ export default function CatalogScreen({ onSelectProduct, onNavigateToAdmin, onNa
 
     // Filtro de categoria
     if (selectedCategory !== 'todos') {
-      result = result.filter(p => {
-        const cat = CATEGORIES.find(c => c.id === selectedCategory);
-        if (!cat) return true;
-        return (
-          p.categorySlug === selectedCategory ||
-          p.category?.toLowerCase().includes(cat.label.toLowerCase()) ||
-          p.category?.toLowerCase() === cat.slug.toLowerCase()
-        );
-      });
+      const cat = CATEGORIES.find(c => c.id === selectedCategory);
+      result = result.filter(p => matchesCategory(p, cat));
     }
 
     // Filtro de busca
@@ -91,7 +84,7 @@ export default function CatalogScreen({ onSelectProduct, onNavigateToAdmin, onNa
           </span>
           <input
             type="text"
-            placeholder="Buscar móveis, fones, luminárias..."
+            placeholder="Buscar: notebook, air fryer, mochila, caixa..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full h-11 pl-10 pr-9 rounded-full bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-[13px] focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all"
@@ -113,9 +106,9 @@ export default function CatalogScreen({ onSelectProduct, onNavigateToAdmin, onNa
         <div className="flex items-center gap-space-xs overflow-x-auto px-margin no-scrollbar py-1">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
-            const count = cat.id === 'todos' 
-              ? products.length 
-              : products.filter(p => p.categorySlug === cat.id || p.category?.toLowerCase().includes(cat.label.toLowerCase())).length;
+            const count = cat.id === 'todos'
+              ? products.length
+              : products.filter(p => matchesCategory(p, cat)).length;
 
             return (
               <button

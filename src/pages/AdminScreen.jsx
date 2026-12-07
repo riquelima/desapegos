@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useProducts } from '../context/ProductContext';
-import { CATEGORIES } from '../data/initialProducts';
+import { CATEGORIES, getCategoryByLabel, slugifyLabel } from '../lib/categories';
 import { generateCommercialAd } from '../lib/aiCopywriter';
 import { optimizeImageFile, compressVideoFile, generateVideoThumbnail, getExternalVideoInfo, formatBytes } from '../lib/imageOptimizer';
 import { handleImageError } from '../lib/imageHelper';
@@ -13,7 +13,7 @@ export default function AdminScreen({ onBack, onProductCreated, onNavigateToMana
   // Estados do formulário
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
-  const [category, setCategory] = useState('Mobiliário');
+  const [category, setCategory] = useState('Tech & Games');
   const [condition, setCondition] = useState('semi-new');
   const [originalPrice, setOriginalPrice] = useState('');
   const [price, setPrice] = useState('');
@@ -270,7 +270,7 @@ export default function AdminScreen({ onBack, onProductCreated, onNavigateToMana
   const handleResetForm = () => {
     setTitle('');
     setSubtitle('');
-    setCategory('Mobiliário');
+    setCategory('Tech & Games');
     setCondition('semi-new');
     setOriginalPrice('');
     setPrice('');
@@ -335,13 +335,18 @@ export default function AdminScreen({ onBack, onProductCreated, onNavigateToMana
       // Prioriza arquivos brutos File para upload direto no bucket
       const filesToUpload = imageFiles.length > 0 ? imageFiles : images;
 
+      // Categoria oficial (garante slug igual ao usado no filtro da vitrine)
+      const categoryEntry = getCategoryByLabel(category);
+      const categoryLabel = categoryEntry ? categoryEntry.label : category;
+      const categorySlug = categoryEntry ? categoryEntry.id : slugifyLabel(category);
+
       // Criar objeto do produto
       const newProduct = {
         title: title.trim(),
         subtitle: subtitle.trim(),
-        category,
-        categorySlug: category.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-'),
-        tag: category,
+        category: categoryLabel,
+        categorySlug,
+        tag: categoryLabel,
         price: cleanPrice,
         originalPrice: cleanOriginalPrice,
         condition,
@@ -656,9 +661,9 @@ export default function AdminScreen({ onBack, onProductCreated, onNavigateToMana
                 Categoria do Bazar
               </label>
               <div className="flex flex-wrap gap-2">
-                {['Mobiliário', 'Áudio Premium', 'Luminárias', 'Ergonomia', 'Acessórios', 'Decoração'].map((catName) => (
+                {CATEGORIES.filter(cat => cat.id !== 'todos').map(({ id, label: catName }) => (
                   <button
-                    key={catName}
+                    key={id}
                     type="button"
                     onClick={() => setCategory(catName)}
                     className={`px-4 py-2 rounded-full font-label-md text-label-md transition-all active:scale-95 ${
