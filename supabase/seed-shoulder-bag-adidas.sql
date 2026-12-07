@@ -13,7 +13,7 @@ SELECT
   'Acessórios & Decor',
   'acessorios',
   'Moda',
-  60.00,
+  80.00,
   NULL,
   'semi-new',
   'Seminovo / Bom estado',
